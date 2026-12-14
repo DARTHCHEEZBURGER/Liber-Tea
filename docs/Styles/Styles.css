@@ -1,5 +1,6 @@
 * {
     box-sizing: border-box;
+    max-width: 100%;
 }
 
 :root {
@@ -38,10 +39,20 @@ a {
     white-space: nowrap;
     text-align: center;
 
+    table {
+        white-space: nowrap;
+        text-align: center;
+    }
+
     tr,
     th,
     td {
         border: 1.5px solid var(--light-yellow);
+    }
+
+    td {
+        max-width: 100%;
+        white-space: nowrap;
     }
 
     th,
@@ -160,6 +171,8 @@ section {
     box-shadow: 10px 10px 0px 0px #000;
     padding: 20px;
     background-color: var(--dark-gray);
+    width: 100%;
+    overflow-x: auto;
 }
 
 .imgContent {
@@ -279,6 +292,7 @@ a:active {
     background-color: #000;
     padding: 10px;
     max-height: fit-content;
+    overflow-x: auto;
 
     label[for="name"],
     label[for="email"],
@@ -306,9 +320,13 @@ a:active {
         color: var(--dark-gray);
         border: none;
         padding: 0.5rem;
+        max-width: 30ch;
     }
 
-    form {}
+    .contactFieldset {
+        max-inline-size: 100%;
+        overflow-x: auto;
+    }
 }
 
 .info {
@@ -371,7 +389,23 @@ nav ul {
     padding: 20px;
     background-color: var(--dark-gray);
     align-items: center;
-    width: 27%;
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (min-width: 768px) {
+    .accentBorderForm {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        justify-self: center;
+        border: 10px solid var(--yellow);
+        box-shadow: 10px 10px 0px 0px #000;
+        padding: 20px;
+        background-color: var(--dark-gray);
+        align-items: center;
+        width: 66%;
+    }
 }
 
 @media (min-width: 992px) {
@@ -379,6 +413,19 @@ nav ul {
         display: flex;
         justify-content: center;
         justify-content: space-between;
+    }
+
+    .accentBorderForm {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        justify-self: center;
+        border: 10px solid var(--yellow);
+        box-shadow: 10px 10px 0px 0px #000;
+        padding: 20px;
+        background-color: var(--dark-gray);
+        align-items: center;
+        width: 40%;
     }
 
     .textContent img {

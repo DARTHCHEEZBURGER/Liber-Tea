@@ -163,14 +163,14 @@
                 <div class="formContent">
                     <h1>Reach out to us!</h1>
                     
-                    <fieldset>
+                    <fieldset class="contactFieldset">
                         <legend>Contact Information</legend>
                         <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name">
                         <label for="email">Email:</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email">
                         <label for="message">Message:</label>
-                        <textarea id="message" name="message" required></textarea><br>
+                        <textarea id="message" name="message" maxlength="200"></textarea><br>
                         <input type="radio" id="home" name="home" value="home" >
                         <label class="form-radio" for="home">Planet</label>
                         <input type="radio" id="home" name="home" value="home" >
@@ -209,6 +209,7 @@
                         </fieldset>
                         <label for="size">Size:</label>
                         <select id="size" name="size">
+                            <option value="none">None</option>
                             <option value="small">Small</option>
                             <option value="medium">Medium</option>
                             <option value="large">Large</option>
