@@ -2,35 +2,73 @@
     box-sizing: border-box;
 }
 
+:root {
+    --yellow: #FFD900;
+    --red: #E0001E;
+    --light-yellow: #F5E663;
+    --dark-gray: #191516;
+    --gray: #313630;
+}
+
 body {
     font-family: monospace, sans-serif;
-    background-color: #313630;
+    background-color: var(--gray);
     letter-spacing: 1.5px;
-    color: #FFD900;
+    color: var(--yellow);
     margin: 0;
 }
 
 address {
     p {
-        color: #F5E663;
+        color: var(--light-yellow);
     }
 }
 
 small {
-    color: #F5E663;
+    color: var(--light-yellow);
 }
 
 a {
     text-decoration: none;
-    color: #F5E663;
+    color: var(--light-yellow);
 }
 
+.tableContainer {
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: center;
 
+    tr,
+    th,
+    td {
+        border: 1.5px solid var(--light-yellow);
+    }
+
+    th,
+    td {
+        padding: 5px;
+    }
+}
+
+tr th,
+tr td {
+    background-color: var(--gray);
+}
+
+tr th {
+    background-color: var(--yellow);
+    color: var(--dark-gray);
+}
+
+tr td.closed {
+    background-color: var(--red);
+    color: var(--dark-gray);
+}
 
 .box {
-    border-block: 10px solid #FFD900;
-    background-color: #191516;
-    color: #FFD900;
+    border-block: 10px solid var(--yellow);
+    background-color: var(--dark-gray);
+    color: var(--yellow);
     padding: 20px;
 }
 
@@ -49,8 +87,22 @@ a {
 
     h1 {
         margin-block-start: 0;
-        color: #F5E663;
+        color: var(--light-yellow);
     }
+}
+
+.textContentTestimonials {
+    h2 {
+        margin-block-start: 0;
+        color: var(--light-yellow);
+    }
+}
+
+.testimonialsContentContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
 }
 
 .box header img {
@@ -67,7 +119,7 @@ a {
 }
 
 .box a {
-    color: #FFD900;
+    color: var(--light-yellow);
     font-size: 1.2em;
     font-weight: bold;
 }
@@ -99,15 +151,67 @@ section {
 }
 
 .card>div {
-    border-inline-start: 10px solid #E0001E;
+    border-inline-start: 10px solid var(--red);
     padding-inline-start: 20px;
 }
 
 .accentBorder {
-    border: 10px solid #FFD900;
+    border: 10px solid var(--yellow);
     box-shadow: 10px 10px 0px 0px #000;
     padding: 20px;
-    background-color: #191516;
+    background-color: var(--dark-gray);
+}
+
+.imgContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    text-align: center;
+    max-inline-size: 100%;
+
+    img {
+        margin-top: 10px;
+        max-width: 60%;
+        max-height: 60%;
+        border: 10px solid var(--yellow);
+    }
+
+    p {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+.imgBorder {
+    border: 10px solid var(--yellow);
+    box-shadow: 10px 10px 0px 0px #000;
+    background-color: var(--dark-gray);
+    ;
+    margin-top: 10px;
+}
+
+.vidBorder {
+    border: 10px solid var(--yellow);
+    box-shadow: 10px 10px 0px 0px #000;
+    background-color: var(--dark-gray);
+    ;
+    margin-top: 10px;
+
+
+}
+
+video {
+    margin-top: 10px;
+    max-width: 80%;
+    max-height: 80%;
+    border: 10px solid var(--yellow);
+}
+
+.vidContent {
+    max-height: fit-content;
+    max-width: 350px;
 }
 
 footer {
@@ -133,10 +237,83 @@ a:active {
 }
 
 .accentBorderFlavours {
-    border: 10px solid #FFD900;
+    border: 10px solid var(--yellow);
     box-shadow: 10px 10px 0px 0px #000;
     padding: 20px;
-    background-color: #191516;
+    background-color: var(--dark-gray);
+}
+
+.testimonialsContent {
+    /* display: flex;
+    flex-direction: column;
+    justify-content: baseline; */
+    text-align: start;
+    max-inline-size: 100%;
+    border: 10px solid var(--light-yellow);
+    background-color: #000;
+    padding: 10px;
+    max-height: fit-content;
+
+    p {
+        margin-block-start: 20px;
+    }
+
+    img {
+        border: 5px solid var(--yellow);
+        border-radius: 100%;
+        float: left;
+        margin: 10px;
+        max-width: 25%;
+        min-width: 25%;
+    }
+}
+
+.formContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: start;
+    max-inline-size: 100%;
+    border: 2px solid var(--light-yellow);
+    background-color: #000;
+    padding: 10px;
+    max-height: fit-content;
+
+    label[for="name"],
+    label[for="email"],
+    label[for="message"],
+    input[type="submit"] {
+        margin-top: 10px;
+        display: block;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        field-sizing: content;
+        min-width: 300px;
+        max-width: 100%;
+    }
+
+    input[type="submit"],
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        background-color: var(--light-yellow);
+        color: var(--dark-gray);
+        border: none;
+        padding: 0.5rem;
+    }
+
+    form {}
+}
+
+.info {
+    text-decoration: underline;
+    font-size: small;
 }
 
 @container card (min-width: 700px) {
@@ -161,10 +338,10 @@ a:active {
     }
 
     .accentBorderFlavours {
-        border: 10px solid #FFD900;
+        border: 10px solid var(--yellow);
         box-shadow: 10px 10px 0px 0px #000;
         padding: 20px;
-        background-color: #191516;
+        background-color: var(--dark-gray);
 
         img {
             max-inline-size: 100%;
@@ -175,9 +352,26 @@ a:active {
     }
 }
 
+ul li {
+    list-style: none;
+}
+
 nav ul {
     padding-inline-start: 0;
     list-style: none;
+}
+
+.accentBorderForm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-self: center;
+    border: 10px solid var(--yellow);
+    box-shadow: 10px 10px 0px 0px #000;
+    padding: 20px;
+    background-color: var(--dark-gray);
+    align-items: center;
+    width: 27%;
 }
 
 @media (min-width: 992px) {
@@ -229,10 +423,10 @@ nav ul {
     }
 
     .accentBorderFlavours {
-        border: 10px solid #FFD900;
+        border: 10px solid var(--yellow);
         box-shadow: 10px 10px 0px 0px #000;
         padding: 20px;
-        background-color: #191516;
+        background-color: var(--dark-gray);
 
         img {
             max-inline-size: 100%;
@@ -247,7 +441,7 @@ nav ul {
     background-image: url("../Styles/Images/helldivers\ background\ image.jpg");
     background-size: cover;
     background-position: center;
-    border: 10px solid #FFD900;
+    border: 10px solid var(--yellow);
     box-shadow: 10px 10px 0px 0px #000;
     padding: 20px;
     font-weight: bold;
